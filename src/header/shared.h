@@ -24,7 +24,16 @@
 #include <stdint.h>
 #include <time.h>
 
+// Windows and glibc before 2.38 have no strlcpy.
 #ifdef _WIN32
+#define NEED_STRLCPY
+#elif defined(__GLIBC__)
+#if !__GLIBC_PREREQ(2, 38)
+#define NEED_STRLCPY
+#endif
+#endif
+
+#ifdef NEED_STRLCPY
 size_t strlcpy (char *dst, const char *src, size_t size);
 #endif
 
