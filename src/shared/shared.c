@@ -8,7 +8,9 @@ vec3_t vec3_origin = { 0, 0, 0 };
 
 #ifdef _WIN32
 #include <windows.h>
+#endif
 
+#ifdef NEED_STRLCPY
 size_t strlcpy (char *dst, const char *src, size_t size)
 {
 	size_t src_len = strlen(src);
